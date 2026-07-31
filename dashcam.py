@@ -294,6 +294,8 @@ try:
                     blink_led(5, 0.08)
                     GPIO.output(LED_PIN, GPIO.HIGH)
 
+                    subprocess.run(["/usr/local/bin/send_event_ntfy.sh"])
+
             # KEY2: シャットダウン判定（タイムスタンプ方式で1.5秒確実に判定）
             if GPIO.input(BTN_SHUTDOWN_PIN) == GPIO.LOW:
                 if btn_shutdown_press_start is None:
